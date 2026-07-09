@@ -64,3 +64,28 @@ elif risk_score >= 40:
     risk = "주의 🟡"
 else:
     risk = "안전 🟢"
+st.subheader("📊 홍수 위험 분석 결과")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric(
+        "위험 점수",
+        f"{risk_score}점"
+    )
+
+with col2:
+    st.metric(
+        "현재 위험 단계",
+        risk
+    )
+
+
+data = pd.DataFrame({
+    "항목": ["강수량", "기온", "하천 수위", "배수 효율"],
+    "값": [rainfall, temperature, river_level, drainage]
+})
+
+st.bar_chart(
+    data.set_index("항목")
+)
