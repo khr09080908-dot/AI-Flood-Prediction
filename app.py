@@ -89,3 +89,25 @@ data = pd.DataFrame({
 st.bar_chart(
     data.set_index("항목")
 )
+st.subheader("🏙️ AI 기반 도시 대응 방안")
+
+if risk_score >= 70:
+    st.error(
+        "긴급 대응 필요: 배수 시설 점검, 저지대 주민 대피 안내, 실시간 모니터링 강화"
+    )
+
+elif risk_score >= 40:
+    st.warning(
+        "주의 단계: 하천 수위 확인 및 배수 시설 관리가 필요합니다."
+    )
+
+else:
+    st.success(
+        "현재 홍수 위험은 낮은 상태입니다. 지속적인 데이터 관찰이 필요합니다."
+    )
+
+
+st.info(
+    "이 시스템은 강수량, 하천 수위, 배수 효율 등의 데이터를 활용하여 "
+    "스마트 도시 환경에서 홍수 위험을 예측하는 모의 프로그램입니다."
+)
