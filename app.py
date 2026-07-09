@@ -40,3 +40,27 @@ drainage = st.sidebar.slider(
     100,
     70
 )
+risk_score = 0
+
+if rainfall > 200:
+    risk_score += 40
+elif rainfall > 100:
+    risk_score += 20
+
+if river_level > 7:
+    risk_score += 40
+elif river_level > 4:
+    risk_score += 20
+
+if drainage < 50:
+    risk_score += 20
+elif drainage < 70:
+    risk_score += 10
+
+
+if risk_score >= 70:
+    risk = "위험 🔴"
+elif risk_score >= 40:
+    risk = "주의 🟡"
+else:
+    risk = "안전 🟢"
